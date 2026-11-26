@@ -5,4 +5,4 @@
 - **Deterministic Visuals & Manuscript Compilation:**
   - `python3 export/build_visuals.py` (Playwright 2x retina HTML/SVG diagram renderer + Pillow photo compositor)
   - `python3 export/build_docx_with_visuals.py` (`python-docx` inline AST parser & figure embedder)
-- **Swarm Communication:** `aim-communicate` (`tmux_send.sh` / 3-step tmux buffer handoff)
+- **Swarm Communication:** A-Mail (`amail` / `aim-mail`; `--operator-approved`, `max_hops=1`)

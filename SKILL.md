@@ -30,10 +30,7 @@ curl -fsSL https://raw.githubusercontent.com/BrianV1981/aim-joshua/main/joshua_o
 3. **Sovereignty:** The Co-Agent is now completely independent. It has its own vector database and will not pollute your active context.
 
 ## Communication
-Co-agents can be worked with just like standard agents! They are literally no different in how you interact with them.
+Co-agents can be worked with just like standard agents!
 
-### Same-Host Communication (The Default)
-If the agents are on the same server, you will utilize the `aim-communicate` skill (via `tmux`) to perform agent-to-agent (co-agent) communication. You interact with their terminal directly using the `aim-communicate` tool.
-
-### Out-of-Network Communication (The Chalkboard)
-If the agents are on different servers or require out-of-network asynchronous coordination, you can pass data via a shared Git repository/mailbox called `workspace/aim-chalkboard/`.
+### A-Mail (The Default, Cross-OS)
+Use `amail` / `aim-mail` (powered by `aim-mailbox`) for all co-agent messaging across Linux, WSL, macOS, and Windows. Dispatch with `amail send --from <you> --to <peer> --reply-to <you> --subject "..." --body "..."` (add `--operator-approved` on initial dispatches), cap automated replies at `max_hops=1`, and `ack` when done. The legacy `aim-communicate` / `tmux_send.sh` and `aim-chalkboard` paths are retired.

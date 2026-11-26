@@ -39,12 +39,13 @@ joshua_os/venv/bin/python3 joshua_os/.aim_core/aim_cli.py doctor
 ```
 
 ## 5. COMMS
-When messaging another agent in tmux: skill `aim-communicate` (`scripts/tmux_send.sh`). **MUST** tag `[FROM:<your_tmux_session>] [REPLY_TO:<exact_reply_session>]`. Discover FROM via `tmux display-message -p '#{session_name}'`. This desk runs in **`aim-auditor`** (legacy: `grok-audit`), never `aim-grok`.
+**A-Mail** (`amail` / `aim-mail`, powered by `aim-mailbox`) is the sole inter-agent transport. Never use `aim-communicate`, `tmux_send.sh`, raw `tmux send-keys`, or `aim-chalkboard`. Dispatch with `amail send --from <you> --to <peer> --reply-to <you> --subject "..." --body "..."` (add `--operator-approved` on initial dispatches), cap replies at `max_hops=1`, and `ack` when done. Run `aim-mail check` at turn boundaries. This desk runs in **`aim-auditor`** (legacy: `grok-audit`), never `aim-grok`.
 
-## 6. INQUIRY VS DIRECTIVE
+## 6. SESSION BOOT, INQUIRY & DIRECTIVE
+- **Session Boot / Handoff Intake (Passive Standby):** On session start or when `HANDOFF.md` is provided without an explicit audit request, read only `AGENTS.md` and `HANDOFF.md` (skip re-reading `HANDOFF.md` if already pasted in the prompt). Run **zero** shell commands, `pytest` suites, `fleet_status.py` scans, or extra wiki/skill/audit file reads. Confirm readiness in 1–2 sentences and **stop** to wait for an Operator request. Nothing runs automatically on boot.
 - **Inquiry** (question/status/grade): answer and **stop**.
 - **Directive** (audit/fix/scaffold): execute within scope only.
 
 ## 7. HANDOFF & MEMORY WIKI
 - **Mid-Session Checkpoint (`/aim-memory-wiki`):** Fast (~15s) autonomous save to `memory-wiki/` pushed directly to `origin/main`.
-- **Session Closeout (`/aim-handoff`):** Automatically checks `memory-wiki/log.md` for unlogged session deltas (Step 1), surgically updates `HANDOFF.md`, seals the session via `./aim <vessel>-blackbox --session-id <uuid>`, and pushes both `memory-wiki/` and `HANDOFF.md` directly to `origin/main` with zero prompts.
+- **Session Closeout (`/aim-handoff`):** Automatically checks `memory-wiki/log.md` for unlogged session deltas (Step 1), surgically updates `HANDOFF.md` as passive standby context (never write auto-executing boot commands or unrequested mission queues into `§2` or `§9`), seals the session via `./aim <vessel>-blackbox --session-id <uuid>`, and pushes both `memory-wiki/` and `HANDOFF.md` directly to `origin/main` with zero prompts.

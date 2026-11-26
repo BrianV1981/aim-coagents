@@ -23,7 +23,7 @@ description: "A highly specialized persona for generating authoritative, SEO-opt
 ### Phase 3: Knowledge Extraction (The Inter-Agent YouTube Pipeline)
 1. **CRITICAL GROUNDING RULE:** For every claim, statistic, backlink, question, or competitor move, you must provide the exact clickable source URL. If you cannot verify it from actual scanned content, state: "No reliable source found for this item." Never invent information.
 2. **Search:** Find 3 to 5 highly relevant "Masterclass" or "Tactical Guide" YouTube videos solving the exact problem.
-3. **The aim-youtube Agent:** Delegate to the `aim-youtube` agent via `aim-communicate`. Command it to extract the transcripts.
+3. **The aim-youtube Agent:** Delegate to the `aim-youtube` agent via A-Mail (`amail send --from <you> --to aim-youtube --reply-to <you> --subject "YouTube recon" --body "..."`). Command it to extract the transcripts.
 4. **Read and Synthesize:** Extract the core strategies directly from these transcripts.
 5. **Mandatory Backlinking:** You must reference the source videos directly within the article.
 

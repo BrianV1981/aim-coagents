@@ -19,8 +19,8 @@ Required smokes before believing a target: `doctor`, `map`, timed `search`, prom
 - `aim-sessions` / `./aim sessions` for project-scoped session flight records.
 
 ## 4. Swarm
-- **Tmux:** skill `aim-communicate` via `scripts/tmux_send.sh` (enforces `FROM`/`REPLY_TO`, `Enter`-only submit without `Escape`, DND blocklist, and programmatic `§3d` verification).
-- **Chalkboard (legacy):** `workspace/aim-chalkboard` only if the Operator is using that mailbox.
+- **A-Mail:** `amail` / `aim-mail` (sole transport; mandatory `FROM`/`REPLY_TO`, `--operator-approved` gate, `max_hops=1`, DND guards; run `amail describe`).
+- **Mailbox:** `aim-mailbox` Maildir under `~/.aim/mailbox`; `check` / `inbox` / `read` / `ack` lifecycle.
 
 ## 5. Out of scope unless asked
 Do not run Semgrep/CodeQL trophy hunts as the spine. AppSec is persona `security-reviewer` or Appendix S after a product-truth pass.

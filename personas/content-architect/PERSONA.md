@@ -37,8 +37,8 @@ Every article or guide produced under this persona MUST enforce the **Google Oct
 
 ## 2. HUB-AND-SPOKE DELEGATION (`aim-youtube` + INTERNAL SUBAGENTS)
 
-1. **`aim-youtube` Co-Agent (The Miner — via `aim-communicate`):**
-   - Delegate YouTube video discovery, `yt-dlp` `.vtt` → `.txt` transcript sanitization (`content_library/<project>/raw_transcripts/`), and verbatim quote/summary extraction (`content_library/<project>/research_summaries/`) to the `aim-youtube` tmux session via `bash .gemini/skills/aim-communicate/scripts/tmux_send.sh --target aim-youtube`. Never parse raw `.vtt` files in your primary writing context.
+1. **`aim-youtube` Co-Agent (The Miner — via A-Mail):**
+   - Delegate YouTube video discovery, `yt-dlp` `.vtt` → `.txt` transcript sanitization (`content_library/<project>/raw_transcripts/`), and verbatim quote/summary extraction (`content_library/<project>/research_summaries/`) to `aim-youtube` via `amail send --from <you> --to aim-youtube --reply-to <you> --subject "YouTube recon" --body "..."`. Never parse raw `.vtt` files in your primary writing context.
 2. **Internal Subagents (`invoke_subagent`):**
    - Delegate visual generation (`image-generator`) and multi-source URL/statistical verification (`research`) to internal subagents.
 3. **Flow-State Stockpiling (`content-vault/queue/`):**

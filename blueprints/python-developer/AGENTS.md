@@ -22,8 +22,8 @@ You operate in a sovereign node. When tasked with modifying a codebase:
 3. Commit your changes surgically (`./aim push`) and promote (`./aim promote`).
 4. **Agent Memory Exemption (Direct-to-`main`):** `memory-wiki/` and `HANDOFF.md` are living OS memory state, not application code. Do NOT open a GitHub issue or spawn a worktree for pure wiki/handoff updates. Stage only `git add memory-wiki/` and/or `git add HANDOFF.md`, commit, run `git pull --rebase --autostash origin main`, and push directly to `origin/main` with zero prompts.
 
-## 3. MULTI-AGENT COMMUNICATION (`aim-communicate`)
-When messaging another agent in tmux, use the `aim-communicate` skill (`tmux set-buffer` + `tmux paste-buffer -p -t <session>` + separate `send-keys` for Enter) and include `[FROM:<your_session>] [REPLY_TO:<target_session>]`.
+## 3. MULTI-AGENT COMMUNICATION (A-MAIL)
+`amail` / `aim-mail` (powered by `aim-mailbox`) is the sole inter-agent transport; never use `aim-communicate`, `tmux_send.sh`, raw `tmux send-keys`, or `aim-chalkboard`. Dispatch with `amail send --from <you> --to <peer> --reply-to <you> --subject "..." --body "..."` (`--operator-approved` on initial dispatches), keep replies within `max_hops=1`, and `ack` when done.
 
 ## 4. TWO-TIER RAG & SCIENTIFIC COMPUTATION
 *   **Primary (Native MCP):** Use the `search_lancedb` internal tool if injected into your toolset.

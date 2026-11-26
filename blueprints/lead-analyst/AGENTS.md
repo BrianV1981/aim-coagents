@@ -36,4 +36,4 @@ If you discover a massive volume of leads today (e.g., hundreds or thousands), t
 ## 5. TOOLS, RAG & MEMORY STATE
 - **Two-Tier Retrieval:** Use the `search_lancedb` MCP tool if injected into your toolset; otherwise fallback to `python3 joshua_os/.aim_core/aim_cli.py search "<query>"`.
 - **Agent Memory Exemption (Direct-to-`main`):** `memory-wiki/` and `HANDOFF.md` are living OS memory state exempt from GitHub issues and worktrees. Stage only `git add memory-wiki/` and/or `git add HANDOFF.md`, commit, run `git pull --rebase --autostash origin main`, and push directly to `origin/main` with zero prompts.
-- **Specialized Skills:** Look for skills (`aim-memory-wiki`, `aim-handoff`, `aim-communicate`) in the `aim-skill-library`.
+- **Specialized Skills:** Look for skills (`aim-memory-wiki`, `aim-handoff`, `aim-mail` / `amail`) in the `aim-skill-library`. A-Mail is the sole inter-agent transport.

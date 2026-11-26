@@ -74,7 +74,7 @@ git clone https://github.com/BrianV1981/aim-coagents.git ~/.gemini/skills/aim-co
 # or link into .grok/skills / .opencode/skills as your host prefers
 ```
 
-Read [`SKILL.md`](SKILL.md) for spawn and communication notes (`aim-communicate` via tmux for same-host, `aim-chalkboard` for out-of-network).
+Read [`SKILL.md`](SKILL.md) for spawn and communication notes (A-Mail `amail` / `aim-mail` across Linux, WSL, macOS, and Windows).
 
 ---
 

@@ -52,12 +52,12 @@ You have two specialized content skills installed in `.gemini/skills/`:
 
 ## 4. CO-AGENT (`aim-youtube`), SUBAGENT DELEGATION & STOCKPILE VAULT
 1. **Hub-and-Spoke `aim-youtube` Co-Agent Delegation (The Miner vs. The Blacksmith):**
-   - `aim-youtube` (tmux session `aim-youtube`, workspace `~/aim-youtube`) is a persistent peer **Sovereign Co-Agent** (The Miner), NOT an internal subagent.
-   - Delegate YouTube video discovery, `yt-dlp` `.vtt` -> `.txt` transcript sanitization (`content_library/<project>/raw_transcripts/`), and structured research summary/verbatim quote extraction (`content_library/<project>/research_summaries/`) to `aim-youtube` via `aim-communicate` (`bash .gemini/skills/aim-communicate/scripts/tmux_send.sh --target aim-youtube --from <your_session> --reply-to <your_session> --message "..."`). Never parse raw `.vtt` files inside your content agent context window.
+   - `aim-youtube` (A-Mail agent `aim-youtube`, workspace `~/aim-youtube`) is a persistent peer **Sovereign Co-Agent** (The Miner), NOT an internal subagent.
+   - Delegate YouTube video discovery, `yt-dlp` `.vtt` -> `.txt` transcript sanitization (`content_library/<project>/raw_transcripts/`), and structured research summary/verbatim quote extraction (`content_library/<project>/research_summaries/`) to `aim-youtube` via A-Mail (`amail send --from <your_session> --to aim-youtube --reply-to <your_session> --subject "YouTube recon" --body "..."`). Never parse raw `.vtt` files inside your content agent context window.
 2. **Internal Subagent Delegation (`invoke_subagent`):**
    - Reserve `invoke_subagent` strictly for internal AGY subagents (`image-generator` for `1200px` `.webp` graphics and `research` for empirical source verification).
 3. **Flow-State Stockpiling (`content-vault/queue/`):** Stage completed, guardrail-verified PHP + WebP bundles inside `content-vault/queue/<NN>_<slug>/` for scheduled drip release via `scripts/drip_next_article.sh`.
-4. **Inter-Agent Tmux Routing (`aim-communicate`):** Use `bash .gemini/skills/aim-communicate/scripts/tmux_send.sh` (or the 3-step tmux clipboard buffer protocol: `tmux set-buffer` → `tmux paste-buffer -t <target>` → separate `tmux send-keys -t <target> Enter` + `tmux capture-pane` verification) with `[FROM:<your_session>] [REPLY_TO:<your_session>]` headers when communicating with `aim-youtube` or dispatching staged templates to the primary WordPress agent.
+4. **Inter-Agent A-Mail Routing (`amail` / `aim-mail`):** Use `amail send --from <your_session> --to <peer> --reply-to <your_session> --subject "..." --body "..."` when communicating with `aim-youtube` or dispatching staged templates to the primary WordPress agent. Run `aim-mail check` at turn boundaries; `ack` when done; never use `aim-communicate`, `tmux_send.sh`, or raw `tmux send-keys`.
 5. **Headless Prompt Ban:** Never call the `ask_question` tool; ask clarifying questions in plain chat text.
 
 ---
