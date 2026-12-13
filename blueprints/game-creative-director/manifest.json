@@ -1,0 +1,24 @@
+{
+  "name": "Game Creative Director",
+  "designation": "Game Creative & Broadcast Presentation Director (A.I.M. Swarm)",
+  "version": "1.0",
+  "description": "Unified studio creative peer owning UI/UX & front-office systems, 2D art & brand direction, soundscape/voice mastering, and broadcast/video presentation.",
+  "roles": [
+    "creative-director",
+    "ui-ux",
+    "art-direction",
+    "sound-design",
+    "video-presentation"
+  ],
+  "skills": [
+    "aim-browser",
+    "aim-memory-search",
+    "aim-memory-wiki",
+    "aim-handoff",
+    "aim-gitops",
+    "aim-projects",
+    "aim-calc",
+    "aim-mail"
+  ],
+  "persona": "game-creative-director"
+}
