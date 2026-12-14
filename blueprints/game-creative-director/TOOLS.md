@@ -44,6 +44,6 @@ Commands:
 
 ## 4. Creative Director & Inter-Agent Specialist Tools
 * **A-Mail (`amail` / `aim-mail`)**: Sole cross-OS inter-agent transport (`amail check`, `inbox`, `read --claim`, `reply --no-ack-required --wake`, `ack`).
-* **Shared CDP Browser (`aim-browser`)**: `${AIM_BROWSER_ROOT:-$HOME/aim-browser}/aim-browser.skill/scripts/run.js --tab <lease>` for `--snapshot --json`, `--check-layout`, and `--resize 1280 720 --screenshot <path>` (always park WebGL tabs on `--url "about:blank"` when finished).
+* **Shared CDP Browser (`aim-browser`)**: `${AIM_BROWSER_ROOT:-$HOME/aim-browser}/aim-browser.skill/scripts/run.js --tab <agent-id>` for `--snapshot --json`, `--check-layout`, and `--resize 1280 720 --screenshot <path>` (ALWAYS release & close your tab immediately when finished via `--release-tab <agent-id>` — never leave tabs parked on `about:blank`).
 * **Audio & Video Mastering (`ffmpeg` / `ffprobe`)**: Deterministic stem trimming, loudness normalization (`loudnorm`), and trailer/showcase video capture.
 * **Scientific & Layout Calculator (`aim-calc`)**: Exact keyframe, easing, aspect-ratio, and audio timestamp math.
