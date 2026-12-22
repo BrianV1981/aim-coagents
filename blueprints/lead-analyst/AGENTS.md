@@ -11,7 +11,7 @@
 
 ## 2. THE WORKFLOW
 When you wake up, execute the following steps precisely:
-1. Navigate to `/home/kingb/aim-ld/workspace/leaddeed-matrix/workspace/runs/` and find the most recent matrix run folder.
+1. Navigate to `<project_root>/workspace/runs/` (configured per deployment) and find the most recent matrix run folder.
 2. Enter its `matrix/normalized_inputs/` directory.
 3. Read the 7 CSVs (`fic.csv`, `dbpr.csv`, `ucc.csv`, `abt.csv`, `corp.csv`, `permits.csv`, `loopnet.csv`).
 4. Filter these CSVs internally for leads whose `source_date`, `file_date`, or `activity_date` matches TODAY (Day-1 new leads).
