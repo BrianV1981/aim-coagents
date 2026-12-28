@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate persona and blueprint markdown structure
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          root = Path(".")
+          required = [root / "README.md", root / "SKILL.md", root / "LICENSE"]
+          for p in required:
+              assert p.is_file() and p.read_text(encoding="utf-8").strip(), f"Missing or empty: {p}"
+
+          personas = sorted((root / "personas").rglob("*.md"))
+          blueprints = sorted((root / "blueprints").rglob("*.md"))
+          assert personas, "Expected at least one persona markdown file"
+          assert blueprints, "Expected at least one blueprint markdown file"
+
+          for md in personas + blueprints:
+              text = md.read_text(encoding="utf-8")
+              assert text.strip(), f"Empty markdown file: {md}"
+
+          print(f"Validated {len(personas)} persona docs and {len(blueprints)} blueprint docs.")
+          PY
